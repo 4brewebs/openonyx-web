@@ -1,0 +1,14 @@
+---
+// Captura real de docs/media (release/0.2.1) optimizada en build a AVIF/WebP con srcset.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { name: string; alt: string; sizes: string; eager?: boolean; class?: string }
+const { name, alt, sizes, eager = false, class: cls } = Astro.props;
+const media = import.meta.glob<{ default: ImageMetadata }>('../assets/media/*.{webp,jpg}', { eager: true });
+const key = Object.keys(media).find((k) => k.endsWith('/' + name + '.webp'));
+if (!key) throw new Error('Captura no encontrada: ' + name);
+const src = media[key].default;
+const widths = [480, 800, 1200, Math.min(1600, src.width)];
+---
+<Picture src={src} alt={alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={widths} sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'} decoding="async" class={cls} />

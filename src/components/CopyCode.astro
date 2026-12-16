@@ -1,0 +1,29 @@
+---
+// Bloque de comando con botón Copiar (Invoker Commands + respaldo por click en src/scripts/copy.ts).
+interface Props { id: string; caption: string; code: string; copyLabel: string; what: string; inline?: boolean }
+const { id, caption, code, copyLabel, what, inline = false } = Astro.props;
+---
+{inline ? (
+  <span class="chip">
+    <code id={id} class="chip-code">{code}</code>
+    <span class="copy">
+      <button type="button" class="copy-btn" command="--copy" commandfor={id}>
+        <span class="copy-icon" aria-hidden="true"></span>{copyLabel}<span class="visually-hidden"> {what}</span>
+      </button>
+      <span class="tip" role="status"></span>
+    </span>
+  </span>
+) : (
+  <figure class="cmd">
+    <figcaption id={id + '-cap'}>{caption}</figcaption>
+    <div class="cmd-body">
+      <pre tabindex="0" role="region" aria-label={what}><code id={id}>{code}</code></pre>
+      <span class="copy">
+        <button type="button" class="copy-btn" command="--copy" commandfor={id}>
+          <span class="copy-icon" aria-hidden="true"></span>{copyLabel}<span class="visually-hidden"> {what}</span>
+        </button>
+        <span class="tip" role="status"></span>
+      </span>
+    </div>
+  </figure>
+)}

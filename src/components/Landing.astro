@@ -1,0 +1,405 @@
+---
+// Landing de openOnyx. Contenido: release/0.2.1 @ 1861c14.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Shot from './Shot.astro';
+import CopyCode from './CopyCode.astro';
+import Clip from './Clip.astro';
+import logoJpg from '../assets/media/logo.jpg';
+import { LINKS, COMMANDS, DEMO, SECTIONS, PLANNED, type Dict } from '../i18n';
+
+interface Props { t: Dict }
+const { t } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const es = t.lang === 'es';
+// Marca: el logo original de open-onyx/web/logo.jpg (release/0.2.1), sin redibujar; solo escalado a WebP 1x/2x/3x.
+const brandLogo = await getImage({ src: logoJpg, width: 44, densities: [1, 2, 3], format: 'webp', quality: 90 });
+const pad = (n: number) => (n < 10 ? '0' + n : '' + n);
+
+
+// Demo de rebobinado: estado inicial renderizado en HTML.
+const ticks = Array.from({ length: DEMO.present + 1 }, (_, i) => i);
+const restore = (n: number) => Math.max(...DEMO.milestones.filter((m) => m <= n));
+const n0 = DEMO.initial;
+const m0 = restore(n0);
+const valuetext = (n: number) => t.demo.valuetext.replace('{n}', String(n)).replace('{m}', String(restore(n)));
+
+const osList = ['linux', 'macos', 'windows'] as const;
+const sourceCmd = { linux: COMMANDS.sourceSh, macos: COMMANDS.sourceSh, windows: COMMANDS.sourcePs };
+const shellName = { linux: 'bash / zsh', macos: 'zsh / bash', windows: 'PowerShell' };
+---
+<header class="topbar">
+  <div class="topbar-inner">
+    <!-- Marca PROVISIONAL. Hueco para el logotipo: cuando Lucas tenga el suyo, sustituir .brand-mark y .brand-word
+         por <img class="brand-logo" src={base + 'logotype.svg'} alt="openOnyx" />. El resto de la cabecera no cambia. -->
+    <a class="brand" href={es ? base : base + 'en/'} data-logo-slot>
+      <span class="brand-mark" aria-hidden="true"><img src={brandLogo.src} srcset={brandLogo.srcSet.attribute} width="44" height="44" alt="" decoding="async" /></span>
+      <span class="brand-text">
+        <span class="brand-word"><span class="bw-open">open</span><span class="bw-onyx">Onyx</span></span>
+        <span class="brand-sub">{es ? 'agente determinista' : 'deterministic agent'}</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label={t.navLabel}>
+      <ul>
+        {SECTIONS.map((id, i) => (i === 0 || i === 1 || i === 2 || i === 3) && <li><a href={'#' + id}>{t.nav[i]}</a></li>)}
+      </ul>
+    </nav>
+    <div class="topbar-actions">
+      <a class="lang" href={base + t.other.href} lang={t.other.lang} hreflang={t.other.lang}>{t.other.label}</a>
+      <a class="btn btn-sm btn-primary" href="#descargar">{t.nav[6]}</a>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" aria-label={t.railLabel}>
+  <span class="rail-progress" aria-hidden="true"></span>
+  <ol>
+    <li><a href="#contenido" data-spy="contenido"><span class="rail-tick">t00</span><span class="rail-name">openOnyx</span></a></li>
+    {SECTIONS.map((id, i) => <li><a href={'#' + id} data-spy={id}><span class="rail-tick">{'t' + pad(i + 1)}</span><span class="rail-name">{t.nav[i]}</span></a></li>)}
+  </ol>
+</nav>
+
+<main id="contenido" tabindex="-1">
+  <!-- t00 · HERO -->
+  <section class="hero" aria-labelledby="hero-title" data-spy-section="contenido">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-head">
+        <p class="eyebrow"><span class="tick-label">t00</span>{t.hero.eyebrow}</p>
+        <h1 id="hero-title" class="display">
+          <span class="h1-line">{t.hero.h1a}</span>
+          <span class="h1-line">{t.hero.h1b} <em>{t.hero.h1c}</em></span>
+        </h1>
+      </div>
+      <div class="hero-side">
+        <p class="lede" set:html={t.hero.lede} />
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="#descargar">{t.hero.cta}<span class="btn-arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost btn-lg" href={LINKS.repo}>{t.hero.cta2}<span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="install">
+          <CopyCode inline id="hero-cmd" caption="" code={COMMANDS.cargo} copyLabel={t.copy.label} what={t.hero.chipCopy} />
+          <p class="install-note">{t.hero.chipNote}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap hero-stage">
+      <div class="hero-frame">
+        <Clip name="live-turn" id="clip-live" lazy={false} chrome label={t.clips.live.label} caption={t.hero.caption} desc={t.clips.live.desc} badge={t.clips.live.badge} play={t.clips.play} pause={t.clips.pause} descLabel={t.clips.desc} />
+        <div class="floaters" aria-hidden="true">
+          <span class="floater f1"><span class="glyph">◆</span>/rewind 18</span>
+          <span class="floater f2"><span class="glyph">↳</span>sesion.fork-t18</span>
+          <span class="floater f3"><span class="glyph">❚❚</span>TimeFreeze · tick 24/30</span>
+        </div>
+      </div>
+
+      <svg class="ruler" viewBox="-6 0 312 44" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <line class="ruler-base" x1="0" y1="30" x2="300" y2="30" />
+        {ticks.map((i) => (
+          <g>
+            <line class={i % 5 === 0 ? 'ruler-major' : 'ruler-minor'} x1={i * 10} x2={i * 10} y1={i % 5 === 0 ? 18 : 24} y2="30" />
+            {i % 5 === 0 && <text x={i * 10} y="42" text-anchor="middle">{'t' + i}</text>}
+          </g>
+        ))}
+        <g class="playhead">
+          <line x1="0" x2="0" y1="4" y2="30" />
+          <path d="M-4 0 L4 0 L0 6 Z" />
+        </g>
+      </svg>
+      <p class="ruler-caption" aria-hidden="true"><span class="mono">t30</span> · {t.hero.present}</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <p class="marquee-row"><span data-t="/rewind"></span><span data-t="/fork"></span><span data-t="/undo"></span><span data-t="TimeFreeze"></span><span data-t="ONYXTR2"></span><span data-t="/rewind"></span><span data-t="/fork"></span></p>
+    <p class="marquee-row rev"><span data-t="snapshots.onyxpack"></span><span data-t="Glass-Box Graph"></span><span data-t="openonyx serve"></span><span data-t="/undo"></span><span data-t="/go"></span></p>
+  </div>
+
+  <!-- t01 · LÍNEA TEMPORAL (scrollytelling) -->
+  <section id="linea" class="section story" aria-labelledby="linea-title" data-spy-section="linea">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="tick-label">t01</p>
+        <h2 id="linea-title" class="display-2">{t.story.title}</h2>
+        <p class="section-intro">{t.story.intro}</p>
+      </header>
+      <div class="story-grid">
+        <ol class="steps">
+          {t.story.steps.map((s, i) => (
+            <li class="step" data-step={i}>
+              <p class="step-kicker"><span class="step-num">{'0' + (i + 1)}</span>{s.kicker}</p>
+              <h3 class="display-3">{s.title}</h3>
+              <p set:html={s.body} />
+              {i === 0 ? (
+                <div class="step-shot"><Clip name="time-travel-rewind" id="clip-rewind-m" label={t.clips.rewind.label} desc={t.clips.rewind.desc} badge={t.clips.rewind.badge} play={t.clips.play} pause={t.clips.pause} descLabel={t.clips.desc} /></div>
+              ) : (
+                <figure class="step-shot">
+                  <Shot name={s.img} alt={s.alt} sizes="94vw" />
+                  <figcaption>{s.cap}</figcaption>
+                </figure>
+              )}
+            </li>
+          ))}
+        </ol>
+        <div class="stage" data-active="0">
+          <div class="stage-sticky">
+            <div class="stage-counter" aria-hidden="true"><span class="stage-now">01</span> / 03</div>
+            {t.story.steps.map((s, i) => (
+              i === 0 ? (
+                <div class="stage-shot" data-for={i}><Clip name="time-travel-rewind" id="clip-rewind-d" label={t.clips.rewind.label} desc={t.clips.rewind.desc} badge={t.clips.rewind.badge} play={t.clips.play} pause={t.clips.pause} descLabel={t.clips.desc} /></div>
+              ) : (
+                <figure class="stage-shot" data-for={i} inert>
+                  <Shot name={s.img} alt={s.alt} sizes="(min-width: 64rem) 44rem, 50vw" />
+                  <figcaption>{s.cap}</figcaption>
+                </figure>
+              )
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- t02 · DEMO DE REBOBINADO -->
+  <section id="rebobina" class="section demo" aria-labelledby="rebobina-title" data-spy-section="rebobina">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="tick-label">t02</p>
+        <h2 id="rebobina-title" class="display-2">{t.demo.title}</h2>
+        <p class="section-intro" set:html={t.demo.intro} />
+      </header>
+
+      <div class="rw" data-rw data-milestones={DEMO.milestones.join(',')} data-valuetext={t.demo.valuetext}>
+        <div class="rw-board" aria-hidden="true">
+          <div class="rw-row">
+            <p class="rw-row-label">{t.demo.original}</p>
+            <ol class="rw-ticks">
+              {ticks.map((i) => {
+                const ms = DEMO.milestones.includes(i);
+                return (
+                  <li class:list={['rw-t', { 'is-ms': ms, 'is-after': i > m0, 'is-req': i === n0, 'is-restored': i === m0 }]} data-i={i}>
+                    <span class="rw-mark"></span>
+                    {ms && <span class="rw-lab">{'t' + i}</span>}
+                    <span class="rw-req-lab">{'t' + i}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+          <div class="rw-row">
+            <p class="rw-row-label">{t.demo.branch}</p>
+            <div class="rw-branch">
+              <span class="rw-shared"></span>
+              <span class="rw-fork"><span class="rw-fork-lab">{t.demo.continues}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rw-control">
+          <label for="rw-tick" class="rw-label">{t.demo.slider}</label>
+          <input id="rw-tick" type="range" min="0" max={DEMO.present} step="1" value={n0} aria-valuetext={valuetext(n0)} />
+        </div>
+
+        <div class="rw-out">
+          <p class="rw-line">
+            <code class="rw-cmd">/rewind <span data-out="n">{n0}</span></code>
+            <span class="rw-arrow" aria-hidden="true">→</span>
+            <strong>{t.demo.restores} t<span data-out="m">{m0}</span></strong>
+            <span class="rw-sep" aria-hidden="true">·</span>
+            <span>{t.demo.branchName} <code>sesion.fork-t<span data-out="n2">{n0}</span></code></span>
+          </p>
+          <p class="rw-intact">{t.demo.intact}</p>
+        </div>
+
+        <ul class="rw-legend">
+          <li><span class="lg lg-ms" aria-hidden="true"></span>{t.demo.legend.milestone}</li>
+          <li><span class="lg lg-tick" aria-hidden="true"></span>{t.demo.legend.tick}</li>
+          <li><span class="lg lg-req" aria-hidden="true"></span>{t.demo.legend.requested}</li>
+          <li><span class="lg lg-after" aria-hidden="true"></span>{t.demo.legend.future}</li>
+        </ul>
+        <p class="rw-note">{t.demo.note} <a href={es ? LINKS.ch04Es : LINKS.ch04En}>{t.demo.noteLink}</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- t03 · POR QUÉ -->
+  <section id="porque" class="section why" aria-labelledby="porque-title" data-spy-section="porque">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="tick-label">t03</p>
+        <h2 id="porque-title" class="display-2">{t.why.title}</h2>
+      </header>
+      <ul class="bento">
+        {t.why.cards.map((c, i) => (
+          <li class={'card reveal card-' + (i + 1)}>
+            <span class="card-glyph" aria-hidden="true"></span>
+            <p class="card-num" aria-hidden="true">{'0' + (i + 1)}</p>
+            <h3>{c.t}</h3>
+            <p set:html={c.b} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- t04 · MÍRALO -->
+  <section id="miralo" class="section see" aria-labelledby="miralo-title" data-spy-section="miralo">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="tick-label">t04</p>
+        <h2 id="miralo-title" class="display-2">{t.see.title}</h2>
+        <p class="section-intro" set:html={t.see.intro} />
+      </header>
+      <CopyCode id="serve-cmd" caption="" inline code={COMMANDS.run} copyLabel={t.copy.label} what={t.download.copyRun} />
+      <div class="see-feature reveal"><Clip name="glass-box-tour" id="clip-graph" label={t.clips.graph.label} desc={t.clips.graph.desc} badge={t.clips.graph.badge} play={t.clips.play} pause={t.clips.pause} descLabel={t.clips.desc} /></div>
+    </div>
+    <div class="gallery" data-gallery>
+      <div class="gallery-track" role="region" aria-label={t.see.region} tabindex="0">
+        <ul>
+          {t.see.items.map((it) => (
+            <li>
+              <figure>
+                <Shot name={it.img} alt={it.alt} sizes="(min-width: 64rem) 46rem, 86vw" />
+                <figcaption set:html={it.cap} />
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="wrap gallery-foot">
+        <p class="gallery-note">{t.see.note}</p>
+        <div class="gallery-ctrl">
+          <button type="button" class="round" data-dir="-1"><span aria-hidden="true">←</span><span class="visually-hidden">{t.see.prev}</span></button>
+          <button type="button" class="round" data-dir="1"><span aria-hidden="true">→</span><span class="visually-hidden">{t.see.next}</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- t05 · SEGURIDAD -->
+  <section id="seguridad" class="section sec" aria-labelledby="seguridad-title" data-spy-section="seguridad">
+    <div class="wrap sec-grid">
+      <header class="section-head reveal">
+        <p class="tick-label">t05</p>
+        <h2 id="seguridad-title" class="display-2">{t.security.title}</h2>
+        <p class="sec-lead" set:html={t.security.lead} />
+      </header>
+      <dl class="ledger">
+        {t.security.items.map((it) => (
+          <div class="ledger-row reveal">
+            <dt>{it.k}</dt>
+            <dd set:html={it.v} />
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- t06 · ARQUITECTURA -->
+  <section id="arquitectura" class="section arch" aria-labelledby="arquitectura-title" data-spy-section="arquitectura">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="tick-label">t06</p>
+        <h2 id="arquitectura-title" class="display-2">{t.arch.title}</h2>
+        <p class="section-intro">{t.arch.intro}</p>
+      </header>
+      <div class="arch-grid">
+        <ol class="stack">
+          {t.arch.layers.map((l, i) => (
+            <li class="layer reveal">
+              <p class="layer-name">{l.n}</p>
+              <p class="layer-desc">{l.d}</p>
+            </li>
+          ))}
+        </ol>
+        <aside class="layer layer-side reveal" aria-label={t.arch.side.n}>
+          <p class="layer-name">{t.arch.side.n}</p>
+          <p class="layer-desc">{t.arch.side.d}</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- t07 · DESCARGAR -->
+  <section id="descargar" class="section dl" aria-labelledby="descargar-title" data-spy-section="descargar">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="tick-label">t07</p>
+        <h2 id="descargar-title" class="display-2">{t.download.title}</h2>
+        <p class="section-intro">{t.download.intro}</p>
+      </header>
+
+      <div class="dl-panel" data-tabs>
+        <div class="tablist" role="tablist" aria-label={t.download.tabs}>
+          {osList.map((os, i) => (
+            <button type="button" role="tab" id={'tab-' + os} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? '0' : '-1'} data-os={os}>
+              <span class={'os-glyph os-' + os} aria-hidden="true"></span>{t.download.os[os]}
+            </button>
+          ))}
+        </div>
+
+        {osList.map((os, i) => (
+          <div role="tabpanel" id={'panel-' + os} aria-labelledby={'tab-' + os} hidden={i !== 0}>
+            <div class="panel-inner">
+              <div class="dl-status">
+                <p class="status-pill"><span class="status-ring" aria-hidden="true"></span>{t.download.pending}</p>
+                <h3 class="status-title">{t.download.statusTitle}</h3>
+                <p set:html={t.download.statusBody} />
+                <p class="planned-label">{t.download.planned}</p>
+                <ul class="planned">
+                  {PLANNED[os].map((f) => <li><code>{f}</code><span class="planned-sha">+ .sha256</span></li>)}
+                </ul>
+                <p class="os-note" set:html={t.download.notes[os]} />
+                <p class="dl-links">
+                  <a href={LINKS.releases}>{t.download.links.releases}</a>
+                  <a href={LINKS.releaseYml}>{t.download.links.workflow}</a>
+                </p>
+              </div>
+              <ol class="dl-steps">
+                <li>
+                  <h3 class="dl-step-title"><span class="dl-step-n" aria-hidden="true">1</span>{t.download.step1}</h3>
+                  <CopyCode id={'cargo-' + os} caption={shellName[os]} code={COMMANDS.cargo} copyLabel={t.copy.label} what={t.download.copyCargo + ' (' + t.download.os[os] + ')'} />
+                  <p class="dl-note">{t.download.step1Note} <a href={LINKS.crate}>{t.download.links.crate}</a></p>
+                </li>
+                <li>
+                  <h3 class="dl-step-title"><span class="dl-step-n" aria-hidden="true">2</span>{t.download.step2}</h3>
+                  <CopyCode id={'run-' + os} caption={shellName[os]} code={COMMANDS.run} copyLabel={t.copy.label} what={t.download.copyRun + ' (' + t.download.os[os] + ')'} />
+                  <p class="dl-note" set:html={t.download.step2Note} />
+                  <p class="dl-providers">{t.download.providers}</p>
+                </li>
+                <li>
+                  <h3 class="dl-step-title"><span class="dl-step-n" aria-hidden="true">3</span>{t.download.step3}</h3>
+                  <CopyCode id={'src-' + os} caption={shellName[os]} code={sourceCmd[os]} copyLabel={t.copy.label} what={t.download.copySource + ' (' + t.download.os[os] + ')'} />
+                </li>
+              </ol>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <p class="footer-tag display-2">{t.footer.tagline}</p>
+    <ul class="footer-links">
+      <li><a href={LINKS.repo}>{t.footer.links.repo}</a></li>
+      <li><a href={LINKS.manual}>{t.footer.links.manual}</a></li>
+      <li><a href={LINKS.changelog}>{t.footer.links.changelog}</a></li>
+      <li><a href={es ? LINKS.readmeEs : LINKS.readmeEn}>{t.footer.links.readme}</a></li>
+    </ul>
+    <p class="footer-small">{t.footer.license}</p>
+  </div>
+</footer>
+
+<script>
+  import '../scripts/copy';
+  import '../scripts/tabs';
+  import '../scripts/rewind';
+  import '../scripts/story';
+  import '../scripts/rail';
+  import '../scripts/gallery';
+  import '../scripts/clips';
+</script>
