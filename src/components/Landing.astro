@@ -1,12 +1,12 @@
 ---
-// Landing de openOnyx. Contenido: release/0.2.1 @ 1861c14.
+// Landing de openOnyx. Contenido: v0.2.1 @ dbfc837.
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Shot from './Shot.astro';
 import CopyCode from './CopyCode.astro';
 import Clip from './Clip.astro';
 import logoJpg from '../assets/media/logo.jpg';
-import { LINKS, COMMANDS, DEMO, SECTIONS, PLANNED, type Dict } from '../i18n';
+import { LINKS, COMMANDS, DEMO, SECTIONS, BINARIES, PLANNED_MACOS, type Dict } from '../i18n';
 
 interface Props { t: Dict }
 const { t } = Astro.props;
@@ -26,6 +26,7 @@ const valuetext = (n: number) => t.demo.valuetext.replace('{n}', String(n)).repl
 
 const osList = ['linux', 'macos', 'windows'] as const;
 const sourceCmd = { linux: COMMANDS.sourceSh, macos: COMMANDS.sourceSh, windows: COMMANDS.sourcePs };
+const verifyCmd = { linux: COMMANDS.verifyLinux, macos: null, windows: COMMANDS.verifyWindows } as const;
 const shellName = { linux: 'bash / zsh', macos: 'zsh / bash', windows: 'PowerShell' };
 ---
 <header class="topbar">
@@ -112,8 +113,8 @@ const shellName = { linux: 'bash / zsh', macos: 'zsh / bash', windows: 'PowerShe
   </section>
 
   <div class="marquee" aria-hidden="true">
-    <p class="marquee-row"><span data-t="/rewind"></span><span data-t="/fork"></span><span data-t="/undo"></span><span data-t="TimeFreeze"></span><span data-t="ONYXTR2"></span><span data-t="/rewind"></span><span data-t="/fork"></span></p>
-    <p class="marquee-row rev"><span data-t="snapshots.onyxpack"></span><span data-t="Glass-Box Graph"></span><span data-t="openonyx serve"></span><span data-t="/undo"></span><span data-t="/go"></span></p>
+    <p class="marquee-row"><span data-t="/rewind"></span><span data-t="/fork"></span><span data-t="/undo"></span><span data-t="/llm"></span><span data-t="/harness"></span><span data-t="TimeFreeze"></span><span data-t="ONYXTR2"></span></p>
+    <p class="marquee-row rev"><span data-t="snapshots.onyxpack"></span><span data-t="Glass-Box Graph"></span><span data-t="openonyx serve"></span><span data-t="context_edit"></span><span data-t="/go"></span></p>
   </div>
 
   <!-- t01 · LÍNEA TEMPORAL (scrollytelling) -->
@@ -339,17 +340,50 @@ const shellName = { linux: 'bash / zsh', macos: 'zsh / bash', windows: 'PowerShe
           ))}
         </div>
 
-        {osList.map((os, i) => (
+        {osList.map((os, i) => {
+          const assets = BINARIES[os];
+          const ready = assets.length > 0;
+          const vCmd = verifyCmd[os];
+          return (
           <div role="tabpanel" id={'panel-' + os} aria-labelledby={'tab-' + os} hidden={i !== 0}>
             <div class="panel-inner">
-              <div class="dl-status">
-                <p class="status-pill"><span class="status-ring" aria-hidden="true"></span>{t.download.pending}</p>
-                <h3 class="status-title">{t.download.statusTitle}</h3>
-                <p set:html={t.download.statusBody} />
-                <p class="planned-label">{t.download.planned}</p>
-                <ul class="planned">
-                  {PLANNED[os].map((f) => <li><code>{f}</code><span class="planned-sha">+ .sha256</span></li>)}
-                </ul>
+              <div class:list={['dl-status', { 'is-ready': ready }]}>
+                <p class:list={['status-pill', { 'is-ready': ready }]}>
+                  <span class={ready ? 'status-dot' : 'status-ring'} aria-hidden="true"></span>
+                  {ready ? t.download.readyBadge : t.download.macosBadge}
+                </p>
+                <h3 class="status-title">{ready ? t.download.readyTitle : t.download.macosTitle}</h3>
+                <p set:html={ready ? t.download.readyBody : t.download.macosBody} />
+                {ready ? (
+                  <>
+                    <ul class="dl-assets">
+                      {assets.map((asset) => (
+                        <li class="dl-asset">
+                          <div class="dl-asset-head">
+                            <a class="btn btn-primary btn-sm dl-asset-btn" href={LINKS.downloadBase + asset.file} download>
+                              {t.download.downloadAction} {asset.arch} · {asset.size}<span class="btn-arrow" aria-hidden="true">↓</span>
+                            </a>
+                            <a class="dl-sha" href={LINKS.downloadBase + asset.file + '.sha256'} download>{t.download.checksumLabel}</a>
+                          </div>
+                          <code class="dl-asset-file">{asset.file}</code>
+                        </li>
+                      ))}
+                    </ul>
+                    {vCmd && (
+                      <p class="dl-verify">
+                        <span class="dl-verify-label">{t.download.verifyLabel}</span>{' '}
+                        <code>{vCmd}</code>
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <p class="planned-label">{t.download.planned}</p>
+                    <ul class="planned">
+                      {PLANNED_MACOS.map((f) => <li><code>{f}</code><span class="planned-sha">+ .sha256</span></li>)}
+                    </ul>
+                  </>
+                )}
                 <p class="os-note" set:html={t.download.notes[os]} />
                 <p class="dl-links">
                   <a href={LINKS.releases}>{t.download.links.releases}</a>
@@ -375,7 +409,8 @@ const shellName = { linux: 'bash / zsh', macos: 'zsh / bash', windows: 'PowerShe
               </ol>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   </section>
