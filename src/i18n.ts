@@ -1,28 +1,36 @@
-// Textos de la landing. Fuente: README.md / README_es.md y docs/manual/04 de release/0.2.1 @ 1861c149f2e6ee1e118179745f714718e6ddda41.
+// Textos de la landing. Fuente: README.md / README_es.md, CHANGELOG.md y release v0.2.1 @ dbfc837def39aec0c6b6d28a152c1f8f38d2ad64.
 // Las cadenas con <code>, <kbd> o <strong> son HTML estático de confianza (se renderizan con set:html en build).
 
 export type Lang = 'es' | 'en';
 
+export const RELEASE = {
+  version: '0.2.1',
+  tag: 'v0.2.1',
+} as const;
+
 export const LINKS = {
   repo: 'https://github.com/4brewebs/OnYX',
-  releases: 'https://github.com/4brewebs/OnYX/releases/latest',
+  releases: 'https://github.com/4brewebs/OnYX/releases/tag/v0.2.1',
+  downloadBase: 'https://github.com/4brewebs/OnYX/releases/download/v0.2.1/',
   crate: 'https://crates.io/crates/open-onyx',
   // Hoy el manual vive en la raíz de Pages. Si la landing pasa a la raíz, el manual iría a /OnYX/manual/.
   manual: 'https://4brewebs.github.io/OnYX/',
-  readmeEs: 'https://github.com/4brewebs/OnYX/blob/release/0.2.1/README_es.md',
-  readmeEn: 'https://github.com/4brewebs/OnYX/blob/release/0.2.1/README.md',
-  changelog: 'https://github.com/4brewebs/OnYX/blob/release/0.2.1/CHANGELOG.md',
-  releaseYml: 'https://github.com/4brewebs/OnYX/blob/release/0.2.1/.github/workflows/release.yml',
-  ch04Es: 'https://github.com/4brewebs/OnYX/blob/release/0.2.1/docs/manual/04-time-travel-snapshots-y-forking.md',
-  ch04En: 'https://github.com/4brewebs/OnYX/blob/release/0.2.1/docs/manual/04-time-travel-snapshots-and-forking.md',
+  readmeEs: 'https://github.com/4brewebs/OnYX/blob/main/README_es.md',
+  readmeEn: 'https://github.com/4brewebs/OnYX/blob/main/README.md',
+  changelog: 'https://github.com/4brewebs/OnYX/blob/main/CHANGELOG.md',
+  releaseYml: 'https://github.com/4brewebs/OnYX/blob/main/.github/workflows/release.yml',
+  ch04Es: 'https://github.com/4brewebs/OnYX/blob/main/docs/manual/04-time-travel-snapshots-y-forking.md',
+  ch04En: 'https://github.com/4brewebs/OnYX/blob/main/docs/manual/04-time-travel-snapshots-and-forking.md',
 };
 
 export const COMMANDS = {
   cargo: 'cargo install open-onyx',
   run: 'openonyx serve',
   chat: 'openonyx chat --auto-save',
-  sourceSh: 'git clone https://github.com/4brewebs/OnYX && cd OnYX && git switch release/0.2.1\ncargo run --release -p open-onyx -- serve',
-  sourcePs: 'git clone https://github.com/4brewebs/OnYX; cd OnYX; git switch release/0.2.1\ncargo run --release -p open-onyx -- serve',
+  sourceSh: 'git clone --branch v0.2.1 --depth 1 https://github.com/4brewebs/OnYX && cd OnYX\ncargo install --path open-onyx --locked',
+  sourcePs: 'git clone --branch v0.2.1 --depth 1 https://github.com/4brewebs/OnYX; cd OnYX\ncargo install --path open-onyx --locked',
+  verifyLinux: 'sha256sum -c openonyx-v0.2.1-x86_64-unknown-linux-gnu.tar.gz.sha256',
+  verifyWindows: 'Get-FileHash .\\openonyx-v0.2.1-x86_64-pc-windows-msvc.zip -Algorithm SHA256',
 };
 
 // Ejemplo para la demo esquemática. No son datos reales de ninguna sesión.
@@ -45,7 +53,7 @@ const es = {
   copy: { label: 'Copiar', done: 'Copiado', fail: 'No se pudo copiar. Selecciónalo y cópialo a mano.' },
   clips: {
     play: 'Reproducir', pause: 'Pausar', desc: 'Descripción del clip',
-    note: 'Clip real, sin audio, grabado sobre release/0.2.1 con un modelo de prueba guionizado.',
+    note: 'Clip real, sin audio, grabado sobre v0.2.1 con un modelo de prueba guionizado.',
     live: { label: 'Un turno real del agente, de principio a fin (12 s).', badge: 'TURNO REAL · 0.2.1', desc: 'El usuario escribe «Fix the failing test in test_stats.py: average([]) should return None.». El agente actualiza el plan (plan_update), lee los ficheros (fs_read) y propone un fs_edit: aparece el panel de aprobación con el diff unificado y los botones Approve y Deny. Tras aprobarlo, pide ejecutar los tests con shell_exec, que también se aprueba. El turno termina con la respuesta del agente. Cada llamada y cada observación lleva su tick en la línea de tiempo.' },
     rewind: { label: 'Viaje en el tiempo en el Glass-Box Graph (15 s).', badge: 'REWIND', desc: 'En /graph se recorren los hitos t25, t21, t17, t13, t10, t5 y t3 de la tira de hitos; el grafo se redibuja en modo histórico para cada uno. Se elige t10, se pulsa Rewind, aparece el diálogo de confirmación y, al confirmarlo, la sesión vuelve a ese hito.' },
     graph: { label: 'Recorrido por el Glass-Box Graph (15 s).', badge: 'GLASS-BOX', desc: 'En la vista Lanes se seleccionan los nodos plan_update, fs_edit y shell_exec y el Inspector muestra los argumentos y el resultado de cada uno. Después se cambia a la vista List, se vuelve a Lanes y se hace zoom.' },
@@ -58,9 +66,9 @@ const es = {
     cta: 'Descargar openOnyx',
     cta2: 'Ver en GitHub',
     chipCopy: 'el comando cargo install',
-    chipNote: 'Instala la 0.2.0 desde crates.io · requiere Rust ≥ 1.85',
+    chipNote: 'Instala la 0.2.1 desde crates.io · requiere Rust ≥ 1.85',
     alt: 'PWA web de openOnyx: un turno del agente terminado con llamadas plan_update, fs_edit y shell_exec, cada una con su tick, la salida de los tests desplegada y la respuesta del agente',
-    caption: 'Captura real de <code>openonyx serve</code> (release/0.2.1) con un modelo de prueba guionizado. Cada llamada y observación lleva su tick.',
+    caption: 'Captura real de <code>openonyx serve</code> (v0.2.1) con un modelo de prueba guionizado. Cada llamada y observación lleva su tick.',
     present: 'presente',
   },
   story: {
@@ -69,7 +77,7 @@ const es = {
     steps: [
       { kicker: 'Viaje en el tiempo', title: 'Vuelve a cualquier hito sin perder nada.', body: 'Snapshots de hito en <code>snapshots.onyxpack</code>, <code>/rewind</code>, <code>/fork</code>, <code>chat --resume --tick</code> y un <code>/undo</code> transaccional que nunca mueve <code>HEAD</code> ni tu índice de Git.', img: 'graph-time-travel-dark', alt: 'Glass-Box Graph viendo el hito t10 en modo histórico, con la tira de hitos y los botones Rewind to tick 10 y Fork from tick 10', cap: 'Ver un hito no mueve el cursor de la sesión. Rewind y Fork son explícitos.' },
       { kicker: 'Depurador TimeFreeze', title: 'Congela al agente en cualquier tick.', body: 'Pausa con <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> o <kbd>Ctrl</kbd>+<kbd>T</kbd> en la TUI, o con el <code>#tick-pill</code> en la web. Avanza ticks sin gastar tokens, ejecuta <code>!cmd</code> en sandbox con el tiempo congelado y opera la memoria del grafo: todo es efímero hasta que confirmas la rama.', img: 'pwa-time-debugger-dark', alt: 'Barra ámbar del Time Debugger congelada en el tick 24 de 30, con Present, Step, Step 1 LLM y Resume, y un aviso de lo que revertiría bifurcar desde el cursor', cap: 'Congela, avanza y recorre los ticks sin gastar tokens.' },
-      { kicker: 'Reproducción determinista', title: 'Repite una sesión, bit a bit.', body: 'Los transcripts <code>ONYXTR2</code> se reproducen con <strong>0 llamadas de red y 0 escrituras en disco</strong>. <code>openonyx bench</code> compara modelos en vivo y reproducidos desde el mismo tick.', img: 'graph-lanes-inspector-dark', alt: 'Vista Lanes del Glass-Box Graph: carriles de LLM y de llamadas a herramientas sobre los ticks, con el Inspector mostrando los atributos y vecinos de la llamada fs_edit', cap: 'Vista de solo lectura del estado del propio agente: Lanes, List o Classic.' },
+      { kicker: 'Reproducción determinista', title: 'Repite una sesión, bit a bit.', body: 'Los transcripts <code>ONYXTR2</code> se reproducen con <strong>0 llamadas de red y 0 escrituras en disco</strong>. <code>openonyx bench --runs</code> compara modelos y harnesses (<code>classic</code>, <code>guided</code>, <code>free</code>) desde el mismo tick.', img: 'graph-lanes-inspector-dark', alt: 'Vista Lanes del Glass-Box Graph: carriles de LLM y de llamadas a herramientas sobre los ticks, con el Inspector mostrando los atributos y vecinos de la llamada fs_edit', cap: 'Vista de solo lectura del estado del propio agente: Lanes, List o Classic.' },
     ],
   },
   demo: {
@@ -101,7 +109,7 @@ const es = {
   see: {
     title: 'Míralo en el navegador.',
     intro: '<code>openonyx serve</code> escucha en loopback por defecto y genera una API key de sesión aleatoria. El chat vive en <code>/</code> y el Glass-Box Graph en <code>/graph</code>.',
-    note: 'Capturas reales de release/0.2.1 en Chrome headless, con un modelo de prueba guionizado: es la interfaz real con contenido determinista, no un LLM en vivo.',
+    note: 'Capturas reales de v0.2.1 en Chrome headless, con un modelo de prueba guionizado: es la interfaz real con contenido determinista, no un LLM en vivo.',
     region: 'Galería de capturas',
     prev: 'Captura anterior',
     next: 'Captura siguiente',
@@ -139,28 +147,34 @@ const es = {
   },
   download: {
     title: 'Descárgalo.',
-    intro: 'Elige tu sistema. Te contamos qué hay hoy y qué llegará.',
+    intro: 'Elige tu sistema. Binarios precompilados de v0.2.1 con SHA-256 o instalación directa desde crates.io.',
     tabs: 'Sistema operativo',
     os: { linux: 'Linux', macos: 'macOS', windows: 'Windows' },
-    statusTitle: 'Binarios: todavía no hay.',
-    statusBody: 'Las releases v0.1.0 y v0.2.0 no traen archivos adjuntos. El workflow <code>release.yml</code> de la rama release/0.2.1 ya prepara binarios con su SHA-256 para Linux x86_64, Linux ARM64, macOS Apple Silicon y Windows x86_64, pero aún no se ha ejecutado.',
-    pending: 'Pendiente',
-    step1: 'Hoy: instálalo con Cargo',
-    step1Note: 'Instala la 0.2.0 de crates.io. Necesitas Rust ≥ 1.85 y git en el PATH.',
+    readyBadge: 'Disponible · v0.2.1',
+    readyTitle: 'Binario listo para v0.2.1.',
+    readyBody: 'Compilado en <code>--release</code> y verificado con la suite completa en esta plataforma. Incluye <code>openonyx</code>, <code>README.md</code> y licencias MIT / Apache-2.0.',
+    downloadAction: 'Descargar',
+    checksumLabel: 'SHA-256',
+    verifyLabel: 'Verifica la integridad:',
+    macosBadge: 'Solo Cargo en v0.2.1',
+    macosTitle: 'macOS: instálalo con Cargo.',
+    macosBody: 'La <code>0.2.1</code> ya está publicada en crates.io y compila en macOS con <code>cargo install open-onyx</code>. El binario precompilado de Apple Silicon quedó retenido por un test de nombres no-UTF-8 en APFS y llegará en <code>v0.2.2</code>.',
+    step1: 'Instálalo con Cargo (crates.io)',
+    step1Note: 'Instala la 0.2.1 desde crates.io. Necesitas Rust ≥ 1.85 y git en el PATH.',
     step2: 'Arráncalo',
-    step2Note: 'Sin configuración, abre el asistente <code>/llm</code> (TUI) o el modal LLM (web): eliges proveedor y modelo, y la API key vive solo en RAM. <code>serve</code> sirve en <code>http://127.0.0.1:8787/</code> e imprime una API key de sesión para el login.',
-    providers: 'Gemini · Anthropic nativo · cualquier API compatible con OpenAI: OpenAI, OpenRouter, Ollama, vLLM, LM Studio',
-    step3: '¿Quieres la 0.2.1? Es una prerelease: compílala desde fuentes.',
-    planned: 'Cuando se publiquen, tu archivo será:',
+    step2Note: 'Sin configuración, abre el asistente <code>/llm</code> (TUI, también en <code>Ctrl+K</code>) o el modal LLM (web) con presets, catálogo de modelos en vivo y claves solo en RAM. Cambia de harness con <code>/harness</code>. <code>serve</code> escucha en <code>http://127.0.0.1:8787/</code>.',
+    providers: 'Gemini · Anthropic nativo · OpenAI · OpenRouter · OpenCode Go/Console · Ollama · vLLM · LM Studio',
+    step3: 'Compilar v0.2.1 desde fuentes (opcional)',
+    planned: 'Previsto para v0.2.2:',
     notes: {
-      linux: 'En Linux, el sandbox <code>workspace-write</code> usa <code>bwrap</code> cuando está disponible.',
-      macos: 'El binario previsto es para Apple Silicon. Mac Intel no está en la matriz de <code>release.yml</code>.',
+      linux: 'En Linux, el sandbox <code>workspace-write</code> usa <code>bwrap</code> cuando está disponible, con límite <code>max_pids</code> por job (cgroup v2 / userns).',
+      macos: 'Mac Intel y Apple Silicon pueden instalar la 0.2.1 hoy con Cargo. El binario previsto para v0.2.2 apunta a Apple Silicon.',
       windows: 'En Windows, <code>workspace-write</code> corre como <code>env+job (no-FS)</code>, sin aislamiento de FS del kernel. Por eso <code>--auto-approve</code> se rechaza al arrancar salvo que pases <code>--allow-unconfined-auto-approve</code>.',
     },
     copyRun: 'el comando openonyx serve',
     copyCargo: 'el comando cargo install',
-    copySource: 'los comandos para compilar la 0.2.1',
-    links: { releases: 'Releases en GitHub', crate: 'open-onyx en crates.io', manual: 'Manual de usuario', workflow: 'Ver release.yml' },
+    copySource: 'los comandos para compilar v0.2.1 desde fuentes',
+    links: { releases: 'Release v0.2.1 en GitHub', crate: 'open-onyx en crates.io', manual: 'Manual de usuario', workflow: 'Ver release.yml' },
   },
   footer: {
     tagline: 'Rebobinar es una función.',
@@ -186,7 +200,7 @@ const en: Dict = {
   copy: { label: 'Copy', done: 'Copied', fail: 'Could not copy. Select it and copy it by hand.' },
   clips: {
     play: 'Play', pause: 'Pause', desc: 'Clip description',
-    note: 'Real clip, no audio, recorded on release/0.2.1 with a scripted test model.',
+    note: 'Real clip, no audio, recorded on v0.2.1 with a scripted test model.',
     live: { label: 'A real agent turn, start to finish (12 s).', badge: 'REAL TURN · 0.2.1', desc: 'The user types "Fix the failing test in test_stats.py: average([]) should return None.". The agent updates its plan (plan_update), reads files (fs_read) and proposes an fs_edit: the approval dock appears with the unified diff and Approve and Deny buttons. Once approved, it asks to run the tests with shell_exec, which is approved too. The turn ends with the agent reply. Every call and observation carries its tick on the timeline.' },
     rewind: { label: 'Time travel in the Glass-Box Graph (15 s).', badge: 'REWIND', desc: 'In /graph the milestones t25, t21, t17, t13, t10, t5 and t3 are visited on the milestone strip; the graph redraws in historical mode for each. t10 is chosen, Rewind is pressed, the confirmation dialog appears and, once confirmed, the session returns to that milestone.' },
     graph: { label: 'A tour of the Glass-Box Graph (15 s).', badge: 'GLASS-BOX', desc: 'In the Lanes view the plan_update, fs_edit and shell_exec nodes are selected and the Inspector shows each one\'s arguments and result. Then it switches to the List view, back to Lanes, and zooms.' },
@@ -199,9 +213,9 @@ const en: Dict = {
     cta: 'Download openOnyx',
     cta2: 'View on GitHub',
     chipCopy: 'the cargo install command',
-    chipNote: 'Installs 0.2.0 from crates.io · requires Rust ≥ 1.85',
+    chipNote: 'Installs 0.2.1 from crates.io · requires Rust ≥ 1.85',
     alt: 'openOnyx Web PWA: a finished agent turn with plan_update, fs_edit and shell_exec calls, each tagged with its tick, the test output expanded and the agent’s answer',
-    caption: 'Real capture of <code>openonyx serve</code> (release/0.2.1) with a scripted test model. Every call and observation carries its tick.',
+    caption: 'Real capture of <code>openonyx serve</code> (v0.2.1) with a scripted test model. Every call and observation carries its tick.',
     present: 'present',
   },
   story: {
@@ -210,7 +224,7 @@ const en: Dict = {
     steps: [
       { kicker: 'Time travel', title: 'Go back to any milestone and lose nothing.', body: 'Milestone snapshots in <code>snapshots.onyxpack</code>, <code>/rewind</code>, <code>/fork</code>, <code>chat --resume --tick</code>, and a transactional <code>/undo</code> that never moves <code>HEAD</code> or your staging index.', img: 'graph-time-travel-dark', alt: 'Glass-Box Graph viewing milestone t10 in historical mode, with the milestone strip, Rewind to tick 10 and Fork from tick 10 buttons', cap: 'Viewing a milestone doesn’t move the session cursor. Rewind and Fork are explicit.' },
       { kicker: 'TimeFreeze debugger', title: 'Freeze the agent at any tick.', body: 'Pause with <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> or <kbd>Ctrl</kbd>+<kbd>T</kbd> in the TUI, or the <code>#tick-pill</code> in the Web UI. Step through ticks with zero tokens, run sandboxed <code>!cmd</code> while time is frozen, and operate on the frozen graph’s memory: all ephemeral until you confirm the branch.', img: 'pwa-time-debugger-dark', alt: 'Amber Time Debugger bar: frozen at tick 24 of 30, with Present, Step, Step 1 LLM and Resume, and a warning listing what branching from the cursor would revert', cap: 'Freeze, step and scrub ticks without spending tokens.' },
-      { kicker: 'Deterministic replay', title: 'Replay a session, bit for bit.', body: '<code>ONYXTR2</code> transcripts replay with <strong>0 network calls and 0 disk writes</strong>. <code>openonyx bench</code> compares live and replayed models from the identical tick.', img: 'graph-lanes-inspector-dark', alt: 'Glass-Box Graph Lanes view: LLM and tool-call lanes over ticks, with the Inspector showing the fs_edit call’s attributes and neighbors', cap: 'Read-only view of the agent’s own state: Lanes, List or Classic.' },
+      { kicker: 'Deterministic replay', title: 'Replay a session, bit for bit.', body: '<code>ONYXTR2</code> transcripts replay with <strong>0 network calls and 0 disk writes</strong>. <code>openonyx bench --runs</code> compares models and harnesses (<code>classic</code>, <code>guided</code>, <code>free</code>) from the identical tick.', img: 'graph-lanes-inspector-dark', alt: 'Glass-Box Graph Lanes view: LLM and tool-call lanes over ticks, with the Inspector showing the fs_edit call’s attributes and neighbors', cap: 'Read-only view of the agent’s own state: Lanes, List or Classic.' },
     ],
   },
   demo: {
@@ -242,7 +256,7 @@ const en: Dict = {
   see: {
     title: 'See it in the browser.',
     intro: '<code>openonyx serve</code> binds to loopback by default and generates a random session API key. The chat lives at <code>/</code> and the Glass-Box Graph at <code>/graph</code>.',
-    note: 'Real captures of release/0.2.1 in headless Chrome, with a scripted test model: the real UI with deterministic content, not a live LLM.',
+    note: 'Real captures of v0.2.1 in headless Chrome, with a scripted test model: the real UI with deterministic content, not a live LLM.',
     region: 'Screenshot gallery',
     prev: 'Previous screenshot',
     next: 'Next screenshot',
@@ -280,28 +294,34 @@ const en: Dict = {
   },
   download: {
     title: 'Get it.',
-    intro: 'Pick your system. Here is what exists today and what is coming.',
+    intro: 'Pick your system. Prebuilt v0.2.1 binaries with SHA-256 or direct install from crates.io.',
     tabs: 'Operating system',
     os: { linux: 'Linux', macos: 'macOS', windows: 'Windows' },
-    statusTitle: 'Binaries: not yet.',
-    statusBody: 'Releases v0.1.0 and v0.2.0 ship no attached files. The <code>release.yml</code> workflow on the release/0.2.1 branch already builds binaries with their SHA-256 for Linux x86_64, Linux ARM64, macOS Apple Silicon and Windows x86_64, but it has not run yet.',
-    pending: 'Pending',
-    step1: 'Today: install it with Cargo',
-    step1Note: 'Installs 0.2.0 from crates.io. You need Rust ≥ 1.85 and git on PATH.',
+    readyBadge: 'Available · v0.2.1',
+    readyTitle: 'v0.2.1 binary ready.',
+    readyBody: 'Built in <code>--release</code> mode and verified with the full test suite on this platform. Ships <code>openonyx</code>, <code>README.md</code>, and MIT / Apache-2.0 licenses.',
+    downloadAction: 'Download',
+    checksumLabel: 'SHA-256',
+    verifyLabel: 'Verify integrity:',
+    macosBadge: 'Cargo only in v0.2.1',
+    macosTitle: 'macOS: install with Cargo.',
+    macosBody: '<code>0.2.1</code> is live on crates.io and builds cleanly on macOS via <code>cargo install open-onyx</code>. The prebuilt Apple Silicon archive was held back by an APFS non-UTF-8 filename test and is scheduled for <code>v0.2.2</code>.',
+    step1: 'Install with Cargo (crates.io)',
+    step1Note: 'Installs 0.2.1 from crates.io. You need Rust ≥ 1.85 and git on PATH.',
     step2: 'Start it',
-    step2Note: 'With zero config it opens the <code>/llm</code> wizard (TUI) or the LLM modal (Web): pick a provider and model, and the API key lives only in RAM. <code>serve</code> listens on <code>http://127.0.0.1:8787/</code> and prints a session API key for the login dialog.',
-    providers: 'Gemini · native Anthropic · any OpenAI-compatible API: OpenAI, OpenRouter, Ollama, vLLM, LM Studio',
-    step3: 'Want 0.2.1? It is a pre-release: build it from source.',
-    planned: 'Once published, your file will be:',
+    step2Note: 'With zero config it opens the <code>/llm</code> wizard (TUI, also in <code>Ctrl+K</code>) or the LLM modal (Web) with presets, live model discovery, and RAM-only API keys. Switch harnesses with <code>/harness</code>. <code>serve</code> listens on <code>http://127.0.0.1:8787/</code>.',
+    providers: 'Gemini · native Anthropic · OpenAI · OpenRouter · OpenCode Go/Console · Ollama · vLLM · LM Studio',
+    step3: 'Build v0.2.1 from source (optional)',
+    planned: 'Scheduled for v0.2.2:',
     notes: {
-      linux: 'On Linux, the <code>workspace-write</code> sandbox uses <code>bwrap</code> when available.',
-      macos: 'The planned binary targets Apple Silicon. Intel Macs are not in the <code>release.yml</code> matrix.',
+      linux: 'On Linux, the <code>workspace-write</code> sandbox uses <code>bwrap</code> when available, with per-job <code>max_pids</code> enforcement (cgroup v2 / userns).',
+      macos: 'Both Apple Silicon and Intel Macs can install 0.2.1 today via Cargo. The v0.2.2 prebuilt binary targets Apple Silicon.',
       windows: 'On Windows, <code>workspace-write</code> runs as <code>env+job (no-FS)</code>, with no kernel FS isolation, so <code>--auto-approve</code> is refused at startup unless you pass <code>--allow-unconfined-auto-approve</code>.',
     },
     copyRun: 'the openonyx serve command',
     copyCargo: 'the cargo install command',
-    copySource: 'the commands to build 0.2.1',
-    links: { releases: 'Releases on GitHub', crate: 'open-onyx on crates.io', manual: 'User manual', workflow: 'See release.yml' },
+    copySource: 'the commands to build v0.2.1 from source',
+    links: { releases: 'v0.2.1 release on GitHub', crate: 'open-onyx on crates.io', manual: 'User manual', workflow: 'See release.yml' },
   },
   footer: {
     tagline: 'Rewind is a feature.',
@@ -313,8 +333,21 @@ const en: Dict = {
 export const dict = { es, en };
 export type { Dict };
 
-export const PLANNED: Record<'linux' | 'macos' | 'windows', string[]> = {
-  linux: ['openonyx-vX.Y.Z-x86_64-unknown-linux-gnu.tar.gz', 'openonyx-vX.Y.Z-aarch64-unknown-linux-gnu.tar.gz'],
-  macos: ['openonyx-vX.Y.Z-aarch64-apple-darwin.tar.gz'],
-  windows: ['openonyx-vX.Y.Z-x86_64-pc-windows-msvc.zip'],
+export interface BinaryAsset {
+  arch: string;
+  file: string;
+  size: string;
+}
+
+export const BINARIES: Record<'linux' | 'macos' | 'windows', BinaryAsset[]> = {
+  linux: [
+    { arch: 'x86_64', file: 'openonyx-v0.2.1-x86_64-unknown-linux-gnu.tar.gz', size: '5.83 MB' },
+    { arch: 'ARM64', file: 'openonyx-v0.2.1-aarch64-unknown-linux-gnu.tar.gz', size: '5.57 MB' },
+  ],
+  macos: [],
+  windows: [
+    { arch: 'x86_64', file: 'openonyx-v0.2.1-x86_64-pc-windows-msvc.zip', size: '4.96 MB' },
+  ],
 };
+
+export const PLANNED_MACOS = ['openonyx-v0.2.2-aarch64-apple-darwin.tar.gz'];
