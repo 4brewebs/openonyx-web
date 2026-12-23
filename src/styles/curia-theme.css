@@ -1,0 +1,331 @@
+/* ============================================================================
+ * curIA Design System — Canonical Single Source of Truth (`curia-theme.css`)
+ * ----------------------------------------------------------------------------
+ * Shared across EVERY front and microfront:
+ *   - openCuria (OSS):   <html data-curia-brand="opencuria">
+ *                        Cinzel Decorative + Inter + JetBrains Mono
+ *                        Orbital 4-point star emblem on #000000
+ *   - Curia Hub (paid):  <html data-curia-brand="hub">
+ *                        Cinzel variable + Inter + JetBrains Mono
+ *                        3-node obsidian emblem on #000000
+ *
+ * Rules from the approved Brand & Design Proposal (2026-12-23) +
+ * Google Chrome Modern Web Guidance:
+ *   - Strict CSP safe: zero remote URLs, zero inline styles.
+ *   - Zero build step required: works in vanilla HTML/CSS, Astro, Tauri, mdBook.
+ *   - Fonts (OFL-1.1) are self-hosted as local `.woff2` (see README.md).
+ *   - Protanopia rule: never rely on red vs green alone; pair status color with
+ *     luminance (>= 4.5:1) + text/glyph/border channel. Focus is always blue.
+ * ============================================================================ */
+
+@layer curia-tokens, curia-base, curia-brand;
+
+@layer curia-tokens {
+  :root {
+    /* ── Raw palette tokens: Obsidian (Dark) ─────────────────────────────── */
+    --curia-bg-obsidian: #000000;
+    --curia-bg-obsidian-mid: #050403;
+    --curia-bg-halo: #14100a;
+    --curia-surface-dark: #0a0907;
+    --curia-surface-elevated-dark: #14100a;
+    --curia-border-dark: rgba(240, 217, 168, 0.16);
+    --curia-border-strong-dark: rgba(240, 217, 168, 0.32);
+
+    /* Specular champagne ink (wordmarks & metallic display accents in dark) */
+    --curia-ink-spec-hi: #fffdf6;
+    --curia-ink-spec-mid: #f0d9a8;
+    --curia-ink-spec-lo: #b69155;
+    --curia-ink-spec-gradient: linear-gradient(
+      172deg,
+      #fffdf6 8%,
+      #f0d9a8 48%,
+      #b69155 100%
+    );
+
+    --curia-ink-heading-dark: #f3ead8;
+    --curia-ink-primary-dark: #e9e2d4;
+    --curia-ink-body-dark: #bfb4a0;
+    --curia-ink-muted-dark: #9d8e72;
+    --curia-accent-dark: #f0d9a8;
+    --curia-accent-soft-dark: rgba(240, 217, 168, 0.12);
+    --curia-accent-ink-dark: #0d0a05;
+    --curia-focus-dark: #9cc3ff;
+
+    /* Status colors (ALWAYS paired with glyph + text for protanopia) */
+    --curia-ok-dark: #4ade80;
+    --curia-ok-soft-dark: rgba(74, 222, 128, 0.12);
+    --curia-warn-dark: #f5b961;
+    --curia-warn-soft-dark: rgba(245, 185, 97, 0.15);
+    --curia-crit-dark: #f87171;
+    --curia-crit-soft-dark: rgba(248, 113, 113, 0.14);
+
+    --curia-scroll-track-dark: #080706;
+    --curia-scroll-thumb-dark: #6b5e47;
+    --curia-shadow-dark: 0 22px 54px rgba(0, 0, 0, 0.72);
+
+    /* ── Raw palette tokens: Parchment (Light) ───────────────────────────── */
+    --curia-bg-parchment: #f5f2eb;
+    --curia-bg-parchment-elevated: #fbf7f0;
+    --curia-surface-light: #fbf7f0;
+    --curia-surface-elevated-light: #ece7dc;
+    --curia-border-light: rgba(18, 16, 13, 0.14);
+    --curia-border-strong-light: rgba(18, 16, 13, 0.28);
+
+    --curia-ink-heading-light: #12100d;
+    --curia-ink-primary-light: #12100d;
+    --curia-ink-body-light: #3d362b;
+    --curia-ink-muted-light: #5c5140;
+    --curia-accent-light: #6e511c;
+    --curia-accent-soft-light: rgba(110, 81, 28, 0.11);
+    --curia-accent-ink-light: #fbf7f0;
+    --curia-focus-light: #1d4f91;
+
+    --curia-ok-light: #146c34;
+    --curia-ok-soft-light: rgba(20, 108, 52, 0.12);
+    --curia-warn-light: #9a4506;
+    --curia-warn-soft-light: rgba(154, 69, 6, 0.12);
+    --curia-crit-light: #b31b1b;
+    --curia-crit-soft-light: rgba(179, 27, 27, 0.10);
+
+    --curia-scroll-track-light: #e7e1d4;
+    --curia-scroll-thumb-light: #7c6f59;
+    --curia-shadow-light: 0 14px 36px rgba(18, 16, 13, 0.10);
+
+    /* ── Typography stacks (OFL-1.1 local .woff2 + safe system fallback) ── */
+    --curia-font-display-opencuria: "Cinzel Decorative", "Cinzel", Georgia, "Times New Roman", serif;
+    --curia-font-display-hub: "Cinzel Variable", "Cinzel", Georgia, "Times New Roman", serif;
+    --curia-font-display: var(--curia-font-display-hub);
+    --curia-font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --curia-font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Fluid type scale (max <= 2.5 * min for WCAG 1.4.4 200% zoom) */
+    --curia-text-xs: clamp(0.72rem, 0.70rem + 0.08vw, 0.80rem);
+    --curia-text-sm: clamp(0.82rem, 0.79rem + 0.12vw, 0.90rem);
+    --curia-text-base: clamp(0.88rem, 0.84rem + 0.16vw, 1.00rem);
+    --curia-text-lg: clamp(1.00rem, 0.94rem + 0.28vw, 1.25rem);
+    --curia-text-h2: clamp(1.10rem, 1.00rem + 0.45vw, 1.45rem);
+    --curia-text-h1: clamp(1.30rem, 1.10rem + 0.85vw, 1.95rem);
+    --curia-text-wordmark: clamp(1.60rem, 1.15rem + 1.90vw, 3.60rem);
+
+    /* Unitless line-heights (never fixed px/heights on text containers) */
+    --curia-leading-display: 1.08;
+    --curia-leading-tight: 1.24;
+    --curia-leading-body: 1.55;
+
+    /* Radii & spacing rhythm */
+    --curia-radius-sm: 8px;
+    --curia-radius-md: 12px;
+    --curia-radius-lg: 16px;
+    --curia-radius-pill: 999px;
+    --curia-orbit-duration: 9s;
+
+    /* ── Semantic tokens (fallback default: light) ───────────────────────── */
+    --curia-bg: var(--curia-bg-parchment);
+    --curia-bg-elevated: var(--curia-bg-parchment-elevated);
+    --curia-surface: var(--curia-surface-light);
+    --curia-surface-elevated: var(--curia-surface-elevated-light);
+    --curia-border: var(--curia-border-light);
+    --curia-border-strong: var(--curia-border-strong-light);
+    --curia-ink-heading: var(--curia-ink-heading-light);
+    --curia-ink: var(--curia-ink-primary-light);
+    --curia-ink-body: var(--curia-ink-body-light);
+    --curia-ink-muted: var(--curia-ink-muted-light);
+    --curia-accent: var(--curia-accent-light);
+    --curia-accent-soft: var(--curia-accent-soft-light);
+    --curia-accent-ink: var(--curia-accent-ink-light);
+    --curia-focus: var(--curia-focus-light);
+    --curia-ok: var(--curia-ok-light);
+    --curia-ok-soft: var(--curia-ok-soft-light);
+    --curia-warn: var(--curia-warn-light);
+    --curia-warn-soft: var(--curia-warn-soft-light);
+    --curia-crit: var(--curia-crit-light);
+    --curia-crit-soft: var(--curia-crit-soft-light);
+    --curia-scroll-track: var(--curia-scroll-track-light);
+    --curia-scroll-thumb: var(--curia-scroll-thumb-light);
+    --curia-shadow: var(--curia-shadow-light);
+
+    color-scheme: light dark;
+    accent-color: var(--curia-accent);
+    scrollbar-color: var(--curia-scroll-thumb) var(--curia-scroll-track);
+  }
+
+  /* Fallback for browsers without light-dark() */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --curia-bg: var(--curia-bg-obsidian);
+      --curia-bg-elevated: var(--curia-bg-halo);
+      --curia-surface: var(--curia-surface-dark);
+      --curia-surface-elevated: var(--curia-surface-elevated-dark);
+      --curia-border: var(--curia-border-dark);
+      --curia-border-strong: var(--curia-border-strong-dark);
+      --curia-ink-heading: var(--curia-ink-heading-dark);
+      --curia-ink: var(--curia-ink-primary-dark);
+      --curia-ink-body: var(--curia-ink-body-dark);
+      --curia-ink-muted: var(--curia-ink-muted-dark);
+      --curia-accent: var(--curia-accent-dark);
+      --curia-accent-soft: var(--curia-accent-soft-dark);
+      --curia-accent-ink: var(--curia-accent-ink-dark);
+      --curia-focus: var(--curia-focus-dark);
+      --curia-ok: var(--curia-ok-dark);
+      --curia-ok-soft: var(--curia-ok-soft-dark);
+      --curia-warn: var(--curia-warn-dark);
+      --curia-warn-soft: var(--curia-warn-soft-dark);
+      --curia-crit: var(--curia-crit-dark);
+      --curia-crit-soft: var(--curia-crit-soft-dark);
+      --curia-scroll-track: var(--curia-scroll-track-dark);
+      --curia-scroll-thumb: var(--curia-scroll-thumb-dark);
+      --curia-shadow: var(--curia-shadow-dark);
+    }
+  }
+
+  /* Baseline light-dark() automatic scheme switching */
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --curia-bg: light-dark(var(--curia-bg-parchment), var(--curia-bg-obsidian));
+      --curia-bg-elevated: light-dark(var(--curia-bg-parchment-elevated), var(--curia-bg-halo));
+      --curia-surface: light-dark(var(--curia-surface-light), var(--curia-surface-dark));
+      --curia-surface-elevated: light-dark(var(--curia-surface-elevated-light), var(--curia-surface-elevated-dark));
+      --curia-border: light-dark(var(--curia-border-light), var(--curia-border-dark));
+      --curia-border-strong: light-dark(var(--curia-border-strong-light), var(--curia-border-strong-dark));
+      --curia-ink-heading: light-dark(var(--curia-ink-heading-light), var(--curia-ink-heading-dark));
+      --curia-ink: light-dark(var(--curia-ink-primary-light), var(--curia-ink-primary-dark));
+      --curia-ink-body: light-dark(var(--curia-ink-body-light), var(--curia-ink-body-dark));
+      --curia-ink-muted: light-dark(var(--curia-ink-muted-light), var(--curia-ink-muted-dark));
+      --curia-accent: light-dark(var(--curia-accent-light), var(--curia-accent-dark));
+      --curia-accent-soft: light-dark(var(--curia-accent-soft-light), var(--curia-accent-soft-dark));
+      --curia-accent-ink: light-dark(var(--curia-accent-ink-light), var(--curia-accent-ink-dark));
+      --curia-focus: light-dark(var(--curia-focus-light), var(--curia-focus-dark));
+      --curia-ok: light-dark(var(--curia-ok-light), var(--curia-ok-dark));
+      --curia-ok-soft: light-dark(var(--curia-ok-soft-light), var(--curia-ok-soft-dark));
+      --curia-warn: light-dark(var(--curia-warn-light), var(--curia-warn-dark));
+      --curia-warn-soft: light-dark(var(--curia-warn-soft-light), var(--curia-warn-soft-dark));
+      --curia-crit: light-dark(var(--curia-crit-light), var(--curia-crit-dark));
+      --curia-crit-soft: light-dark(var(--curia-crit-soft-light), var(--curia-crit-soft-dark));
+      --curia-scroll-track: light-dark(var(--curia-scroll-track-light), var(--curia-scroll-track-dark));
+      --curia-scroll-thumb: light-dark(var(--curia-scroll-thumb-light), var(--curia-scroll-thumb-dark));
+    }
+  }
+
+  /* Explicit manual override hook (works for every front/microfront) */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --curia-shadow: var(--curia-shadow-dark);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --curia-shadow: var(--curia-shadow-light);
+  }
+
+  /* Brand register switches: same Roman house, distinct voice */
+  :root[data-curia-brand="opencuria"] {
+    --curia-font-display: var(--curia-font-display-opencuria);
+  }
+  :root[data-curia-brand="hub"] {
+    --curia-font-display: var(--curia-font-display-hub);
+  }
+}
+
+@layer curia-base {
+  /* Typographic stability & readability (Modern Web Guidance) */
+  body {
+    font-family: var(--curia-font-sans);
+    font-size: var(--curia-text-base);
+    line-height: var(--curia-leading-body);
+    font-size-adjust: from-font;
+    color: var(--curia-ink);
+    background-color: var(--curia-bg);
+  }
+
+  h1, h2, h3 {
+    color: var(--curia-ink-heading);
+    line-height: var(--curia-leading-tight);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  code, pre, kbd, .curia-mono {
+    font-family: var(--curia-font-mono);
+  }
+
+  /* Protanopia-safe blue focus ring (never gold-on-gold or red/green) */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--curia-focus);
+    outline-offset: 2px;
+  }
+
+  /* Legacy scrollbar fallback for WebKit/Blink without scrollbar-color */
+  @supports not (scrollbar-color: auto) {
+    :root::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    :root::-webkit-scrollbar-thumb {
+      background: var(--curia-scroll-thumb);
+    }
+    :root::-webkit-scrollbar-track {
+      background: var(--curia-scroll-track);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+
+@layer curia-brand {
+  /* Official raster emblem integration on pure obsidian (#000000) */
+  .curia-emblem {
+    display: block;
+    background-color: var(--curia-bg-obsidian);
+    mix-blend-mode: screen;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  /* Official Roman wordmark (specular champagne in dark, solid ink in light) */
+  .curia-wordmark {
+    font-family: var(--curia-font-display);
+    font-size: var(--curia-text-wordmark);
+    line-height: var(--curia-leading-display);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size-adjust: cap-height from-font;
+    color: var(--curia-ink-primary-light);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .curia-wordmark {
+      background: var(--curia-ink-spec-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  :root[data-theme="dark"] .curia-wordmark {
+    background: var(--curia-ink-spec-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .curia-wordmark {
+      background: none;
+      color: CanvasText;
+    }
+    .curia-emblem {
+      mix-blend-mode: normal;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --curia-orbit-duration: 24s;
+    }
+  }
+}

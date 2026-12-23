@@ -1,6 +1,6 @@
-/* Landing openOnyx.
+/* Landing openCuria — consumes canonical `curia-theme.css` (`data-curia-brand="opencuria"`).
    Guías: modern-web-guidance (css, color, dark-mode, typography, motion, scrollytelling, tabs, slider, copy-button, carousel). */
-@layer reset, tokens, base, layout, components, motion;
+@layer reset, curia-tokens, curia-base, curia-brand, tokens, base, layout, components, motion;
 
 @layer reset {
   html { box-sizing: border-box; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -15,32 +15,32 @@
 @layer tokens {
   :root {
     color-scheme: dark light;
-    /* Literales */
-    --onyx-0: #070605; --onyx-1: #0c0a08; --onyx-2: #15120f; --onyx-3: #211c17;
-    --paper-0: #fbf7f0; --paper-1: #f4efe6; --paper-2: #e9e1d3;
-    --gold-hi: #f3dcae; --gold: #e5c284; --gold-deep: #7a4f12;
-    --ember: #c96c2a; --sky: #9cc3ff; --sky-deep: #1d4f91;
-    /* Semánticos (light-dark, Baseline ampliamente disponible) */
-    --bg: light-dark(var(--paper-1), var(--onyx-1));
-    --bg-2: light-dark(var(--paper-0), var(--onyx-2));
-    --bg-3: light-dark(var(--paper-2), var(--onyx-3));
-    --ink: light-dark(#17130f, #f3ece1);
-    --ink-2: light-dark(#4a4037, #cbbfae);
+    /* Aliases mapped directly to canonical `curia-theme.css` (single source of truth) */
+    --curia-0: var(--curia-bg-obsidian); --curia-1: var(--curia-bg-obsidian-mid); --curia-2: var(--curia-bg-halo); --curia-3: #201a12;
+    --paper-0: var(--curia-bg-parchment-elevated); --paper-1: var(--curia-bg-parchment); --paper-2: var(--curia-surface-elevated-light);
+    --gold-hi: var(--curia-ink-spec-hi); --gold: var(--curia-ink-spec-mid); --gold-deep: var(--curia-accent-light);
+    --ember: #c96c2a; --sky: var(--curia-focus-dark); --sky-deep: var(--curia-focus-light);
+    /* Semánticos (light-dark, Baseline Widely available desde 2024-05-13) */
+    --bg: var(--curia-bg);
+    --bg-2: var(--curia-bg-elevated);
+    --bg-3: light-dark(var(--paper-2), var(--curia-3));
+    --ink: var(--curia-ink);
+    --ink-2: var(--curia-ink-body);
     --line: light-dark(#8a7d6e, #857a6c);
-    --line-soft: light-dark(rgb(23 19 15 / .14), rgb(243 236 225 / .12));
-    --accent: light-dark(var(--gold-deep), var(--gold));
-    --accent-ink: light-dark(#fff8ec, #1a140c);
-    --accent-bg: light-dark(#7a4f12, var(--gold));
-    --branch: light-dark(var(--sky-deep), var(--sky));
-    --focus: light-dark(var(--sky-deep), var(--sky));
-    --glass: light-dark(rgb(255 250 242 / .62), rgb(21 18 15 / .55));
-    --glass-strong: light-dark(rgb(255 250 242 / .86), rgb(16 13 11 / .82));
-    --glass-edge: light-dark(rgb(23 19 15 / .16), rgb(243 220 174 / .18));
-    --shadow: light-dark(0 30px 80px -30px rgb(60 40 10 / .35), 0 40px 120px -40px rgb(0 0 0 / .9));
+    --line-soft: var(--curia-border);
+    --accent: var(--curia-accent);
+    --accent-ink: var(--curia-accent-ink);
+    --accent-bg: var(--curia-accent);
+    --branch: var(--curia-focus);
+    --focus: var(--curia-focus);
+    --glass: light-dark(rgb(251 247 240 / .68), rgb(20 16 10 / .58));
+    --glass-strong: light-dark(rgb(251 247 240 / .90), rgb(5 4 3 / .86));
+    --glass-edge: var(--curia-border);
+    --shadow: var(--curia-shadow);
 
-    --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-    --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    --font-display: var(--curia-font-display);
+    --font-body: var(--curia-font-sans);
+    --font-mono: var(--curia-font-mono);
 
     --wrap: 76rem;
     --gutter: clamp(1rem, 0.5rem + 3vw, 3rem);
@@ -88,12 +88,12 @@
 
 @layer components {
   /* ===== Tipografía de display ===== */
-  .display, .display-2, .display-3 { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.02em; text-wrap: balance; }
-  .display { font-size: clamp(3.4rem, 1.2rem + 8vw, 8.4rem); line-height: .9; font-weight: 340; }
-  .display em { font-style: italic; font-weight: 420; color: var(--accent); }
+  .display, .display-2, .display-3 { font-family: var(--font-display); letter-spacing: 0.02em; text-wrap: balance; }
+  .display { font-size: clamp(2.4rem, 1.3rem + 3.2vw, 5.2rem); line-height: 1.08; font-weight: 700; }
+  .display em { font-style: normal; font-weight: 900; color: var(--accent); }
   .h1-line { display: block; }
-  .display-2 { font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.6rem); line-height: 1; font-weight: 380; }
-  .display-3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); line-height: 1.1; font-weight: 420; }
+  .display-2 { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.4rem); line-height: 1.1; font-weight: 700; }
+  .display-3 { font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.95rem); line-height: 1.15; font-weight: 700; }
   .tick-label, .eyebrow { font-family: var(--font-mono); font-size: .82rem; letter-spacing: .04em; color: var(--ink-2); display: inline-flex; align-items: center; gap: .6rem; }
   .tick-label::before { content: ""; inline-size: .7rem; block-size: .7rem; rotate: 45deg; border: 2px solid var(--accent); background: transparent; }
   .eyebrow .tick-label::before { display: none; }
@@ -114,11 +114,11 @@
   .brand-mark { position: relative; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; isolation: isolate; background: #000; overflow: visible; }
   .brand-mark::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: 50%; background: conic-gradient(from 210deg, var(--gold-hi), var(--gold) 20%, transparent 45%, light-dark(rgb(23 19 15 / .3), rgb(243 220 174 / .25)) 70%, var(--gold-hi)); }
   .brand-mark::after { content: ""; position: absolute; inset: -9px; z-index: -2; border-radius: 50%; background: radial-gradient(closest-side, light-dark(rgb(229 194 132 / .35), rgb(229 194 132 / .3)), transparent); }
-  .brand-mark img { inline-size: 100%; block-size: 100%; border-radius: 50%; object-fit: cover; scale: 1.18; clip-path: circle(42.4%); }
+  .brand-mark img { inline-size: 100%; block-size: 100%; border-radius: 50%; object-fit: cover; mix-blend-mode: screen; scale: 1.18; clip-path: circle(42.4%); }
   .brand-text { display: grid; line-height: 1; gap: .28rem; }
-  .brand-word { display: block; white-space: nowrap; font-size: 1.32rem; letter-spacing: -.02em; }
-  .bw-open { font: 380 1em/1 var(--font-body); color: var(--ink-2); letter-spacing: -.035em; }
-  .bw-onyx { font: italic 560 1.12em/1 var(--font-display); font-variation-settings: "opsz" 144; color: var(--accent); margin-inline-start: .04em; }
+  .brand-word { display: block; white-space: nowrap; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+  .bw-dot { color: var(--accent); margin-inline: .16em; }
+  .bw-curia { color: var(--accent); }
   .brand-sub { display: none; font: 500 .62rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
   @media (min-width: 72rem) { .brand-sub { display: block; } }
   /* Móvil: más aire a la derecha para el remate de la x cursiva, que sobresale de su caja. */
@@ -205,7 +205,7 @@
 
   /* ===== Clips de vídeo reales ===== */
   .clip { position: relative; margin: 0; }
-  .clip-media { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--onyx-0); border: 1px solid var(--glass-edge); }
+  .clip-media { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--curia-0); border: 1px solid var(--glass-edge); }
   .clip video { inline-size: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
   .clip-toggle { position: absolute; inset-block-end: .8rem; inset-inline-end: .8rem; display: inline-flex; align-items: center; gap: .5rem; min-block-size: 2.75rem; padding: .4rem .95rem; border-radius: 99rem; font: 600 .85rem var(--font-body); color: #f3ece1; background: rgb(12 10 8 / .72); border: 1px solid rgb(243 220 174 / .35); cursor: pointer; }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
@@ -403,7 +403,7 @@
   .cmd > *, .cmd-body, .dl-steps > li { min-inline-size: 0; }
   .cmd figcaption { font: 500 .75rem var(--font-mono); color: var(--ink-2); }
   .cmd-body { position: relative; }
-  .cmd pre { padding: 1rem 7rem 1rem 1.1rem; border-radius: .9rem; background: var(--onyx-0); color: #f3ece1; border: 1px solid var(--glass-edge); overflow-x: auto; line-height: 1.7; }
+  .cmd pre { padding: 1rem 7rem 1rem 1.1rem; border-radius: .9rem; background: var(--curia-0); color: #f3ece1; border: 1px solid var(--glass-edge); overflow-x: auto; line-height: 1.7; }
   .cmd pre code { font-size: .88rem; }
   .cmd .copy { position: absolute; inset-block-start: .55rem; inset-inline-end: .55rem; }
   .cmd .copy-btn { color: #f3ece1; border-color: rgb(243 220 174 / .35); background: rgb(255 255 255 / .06); }
@@ -452,7 +452,7 @@
   .hero-frame .clip-media { border-radius: var(--radius); }
   .hero-frame .clip-badge { inset-block-start: 3.1rem; }
   @media (max-width: 40rem) { [role="tab"] { padding-inline: .75rem; gap: .4rem; } .tablist { padding-inline: .35rem; } }
-  .hero-frame .frame-chrome { background: var(--onyx-2); padding: .6rem .8rem; }
+  .hero-frame .frame-chrome { background: var(--curia-2); padding: .6rem .8rem; }
   .hero-frame .frame-chrome span { border-color: #857a6c; }
   .hero-frame .frame-chrome code { color: #cbbfae; background: rgb(243 236 225 / .08); }
   .see-feature { margin-block: 0 3rem; }

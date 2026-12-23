@@ -1,18 +1,18 @@
 {
-  "name": "openonyx-web",
+  "name": "opencuria-web",
   "private": true,
   "type": "module",
   "version": "0.0.0",
-  "description": "Promotional landing for openOnyx",
+  "description": "Promotional landing for openCuria",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1"
   },
   "dependencies": {
-    "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource-variable/inter": "^5.3.2",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/cinzel-decorative": "^5.3.1",
     "astro": "^7.5.2"
   }
 }

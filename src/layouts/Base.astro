@@ -1,17 +1,19 @@
 ---
-import '@fontsource-variable/fraunces/opsz.css';
-import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource/cinzel-decorative/400.css';
+import '@fontsource/cinzel-decorative/700.css';
+import '@fontsource/cinzel-decorative/900.css';
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/curia-theme.css';
 import '../styles/global.css';
 import type { Dict } from '../i18n';
 import { getImage } from 'astro:assets';
 // Precarga de las fuentes latinas del primer pantallazo para evitar el salto (CLS) al cambiar de fuente.
-import fFraunces from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
-import fFrauncesI from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2?url';
+import fCinzelDec400 from '@fontsource/cinzel-decorative/files/cinzel-decorative-latin-400-normal.woff2?url';
+import fCinzelDec700 from '@fontsource/cinzel-decorative/files/cinzel-decorative-latin-700-normal.woff2?url';
 import fInter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import fMono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
-const fontPreloads = [fFraunces, fFrauncesI, fInter, fMono];
+const fontPreloads = [fCinzelDec400, fCinzelDec700, fInter, fMono];
 import heroPosterPng from '../assets/posters/live-turn.png';
 
 interface Props { t: Dict }
@@ -23,7 +25,7 @@ const heroPoster = await getImage({ src: heroPosterPng, width: 1280, format: 'we
 const self = t.lang === 'es' ? site : site + 'en/';
 ---
 <!doctype html>
-<html lang={t.lang} dir={t.dir}>
+<html lang={t.lang} dir={t.dir} data-curia-brand="opencuria">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,8 +36,8 @@ const self = t.lang === 'es' ? site : site + 'en/';
     <link rel="alternate" hreflang="es" href={site} />
     <link rel="alternate" hreflang="en" href={site + 'en/'} />
     <link rel="alternate" hreflang="x-default" href={site} />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0a08" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4efe6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f2eb" />
     {fontPreloads.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <link rel="preload" as="image" href={heroPoster.src} type="image/webp" fetchpriority="high" />
     <link rel="icon" href={base + 'icon.svg'} type="image/svg+xml" />

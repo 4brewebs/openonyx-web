@@ -1,9 +1,9 @@
-// Landing promocional de openOnyx. Sitio estático para GitHub Pages (https://4brewebs.github.io/openonyx-web/).
+// Landing promocional de openCuria. Sitio estático para GitHub Pages (https://4brewebs.github.io/opencuria-web/).
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://4brewebs.github.io',
-  base: '/openonyx-web',
+  base: '/opencuria-web',
   trailingSlash: 'always',
   output: 'static',
   i18n: {
